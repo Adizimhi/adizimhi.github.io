@@ -11,6 +11,13 @@
     "test:rules": "playwright test tests/rules.spec.ts",
     "test:errors": "playwright test tests/error-pages.spec.ts",
     "test:selenium": "playwright test tests/selenium.spec.ts",
+    "test:remediation": "node scripts/run-with-config.js on -- npx playwright test tests/remediation.spec.ts",
+    "test:remediation:default": "node scripts/run-with-config.js default -- npx playwright test tests/remediation.spec.ts",
+    "test:remediation:off": "node scripts/run-with-config.js off -- npx playwright test tests/remediation.spec.ts",
+    "test:remediation:python": "node scripts/run-with-config.js on -- python -m pytest python/ -q",
+    "check:summary": "node scripts/check-summary-report.js",
+    "check:summary:off": "node scripts/check-summary-report.js --off",
+    "compare:languages": "node scripts/compare-languages.js",
     "report": "playwright show-report"
   },
   "devDependencies": {

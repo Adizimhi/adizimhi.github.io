@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDK Fixture - Escaping</title>
+<style>body{font-family:Arial,sans-serif;margin:24px}</style>
+</head>
+<body>
+<main>
+<h1>SDK Fixture - Escaping</h1>
+<h2>Quotes, backslashes and line breaks in attributes</h2>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" title="He said &quot;hi&quot; and it&#39;s a \path\to\file">
+<a href="https://example.com/?q=&quot;a&quot;&amp;b=1"
+   data-note="line one
+line two	tabbed"></a>
+<h2>Unicode and emoji</h2>
+<a href="https://example.com/emoji">  </a>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-label="שלום עולם 🎉 ünïcödé 中文">
+<h2>Script-like and entity content</h2>
+<button data-x="&lt;/script&gt;&lt;script&gt;alert(1)&lt;/script&gt;"></button>
+<input type="text" placeholder="&amp;amp; &lt;b&gt;bold&lt;/b&gt; ${template} {{mustache}}">
+<h2>Inline SVG with CDATA-like text and newlines</h2>
+<svg viewBox="0 0 10 10"><text x="0" y="5">a &lt; b &amp;&amp; c &gt; d
+next line</text></svg>
+</main>
+</body>
+</html>

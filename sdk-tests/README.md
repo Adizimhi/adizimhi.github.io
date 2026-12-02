@@ -24,6 +24,12 @@ Everything is in place except the environment values. Until they are filled in, 
    npm run install:sdk     # installs @acsbe/accessflow-sdk from the private registry
    npx playwright install chromium
    ```
+   Optional, for the Python comparison (AC-3852/3853 cross-language check):
+   ```bash
+   pip install -r python/requirements.txt
+   pip install accessflow-sdk --index-url "https://_json_key_base64:${REGISTRY_INSTALL_TOKEN}@${PYTHON_REGISTRY_URL}/simple/"
+   playwright install chromium
+   ```
 4. Run:
    ```bash
    npm test                # everything
@@ -35,6 +41,62 @@ Everything is in place except the environment values. Until they are filled in, 
    ```
 
 `.env` and `.npmrc` are git-ignored. This repo is a public website, so never commit real values.
+
+## AC-3701 / AC-3849: remediation fields in the SDK report
+
+The epic [AC-3701](https://accessibe-org.atlassian.net/browse/AC-3701) adds remediation guidance to the
+SDK JSON report, split into [AC-3852](https://accessibe-org.atlassian.net/browse/AC-3852) (rule level +
+`includeRemediation`) and [AC-3853](https://accessibe-org.atlassian.net/browse/AC-3853) (element level +
+release). The QA cycle is [AC-3849](https://accessibe-org.atlassian.net/browse/AC-3849).
+
+```bash
+npm run test:remediation            # includeRemediation: true
+npm run test:remediation:default    # setting left out of the config (must behave like true)
+npm run test:remediation:off        # includeRemediation: false
+npm run check:summary               # final summary report (the one uploaded) has the fields too
+npm run test:remediation:python     # Python SDK, same pages (needs the Python SDK installed)
+npm run compare:languages           # Node vs Python report shape must be identical
+```
+
+Each `test:remediation*` run temporarily rewrites `accessflow.config.json` and restores it afterwards.
+Every report is saved in `reports-out/<language>/` (git-ignored).
+
+| Acceptance criterion | Covered by |
+| --- | --- |
+| Every rule violation has `issueDescription`, `howToFix.text`, `howToFix.codeExamples` (`[]` when none) | `lib/validate-report.js`, run on every report |
+| `howToFix.text` has tags removed and entities decoded | validator |
+| `includeRemediation: false` gives the old output (no new fields, all old fields present) | `test:remediation:off` |
+| Default is on | `test:remediation:default` |
+| Additive only: no existing field renamed/removed | validator (old rule and `selectorData` fields) |
+| Every `selectorData` item has `issueResolution` with `sourceCode`, `suggestedFixedSourceCode` (string or `null`, never dropped) and `truncated` | validator |
+| `sourceCode` equals the element's `HTML` when not truncated | validator |
+| Suggested fix is set for rules that have one and actually changes the code | `fix types` test (+ `suggested-fixes.json` attachment with every before/after pair) |
+| Epic example: empty `<svg viewBox="0 0 1024 1024">` gets an `aria-label` fix | `epic example` test |
+| Large elements are truncated and flagged, JSON stays valid | `large elements` test, fixture `fixtures/large-elements.html` |
+| Escaping (quotes, line breaks, unicode, script-like content) | `escaping` test, fixture `fixtures/escaping.html` |
+| Report size on a page with many violations; rule text once per rule, not per element | `report size` test, fixture `fixtures/many-violations.html` (600 violations) - compare the size annotation between on and off |
+| New fields also in the final uploaded report | `check:summary` (also runs in the CI workflow) |
+| Same field names and shape in JS/TS, Python, Java | `compare:languages` (Node + Python; Java see below) |
+
+Set `TRUNCATE_AT` in `.env` once the devs pick N; the validator then also checks that `truncated` is
+true exactly when `HTML` is longer than N.
+
+### Manual checks (not automatable here)
+
+- **Text matches the remediation panel:** `reports-out/node/rule-guidance.json` lists `issueDescription`
+  and `howToFix` for every rule seen. Spot-check several rules against the panel, including the SVG rule.
+- **Suggested fix matches the panel:** open the `fix types` test's `suggested-fixes.json` attachment in
+  the HTML report and compare each `after` with the panel's "Suggested fixed source code". Only
+  formatting may differ (quoting, whitespace, entities).
+- **Java SDK:** run the same pages with the Java SDK (JUnit 5), save each `generateReport()` result as
+  `reports-out/java/<page>.json`, then `npm run compare:languages`.
+- **Upload still works** with the new fields: the CI run appears in the dashboard.
+- **Release:** new SDK version on npm, PyPI and Maven; SDK docs and the help-center example JSON updated.
+- **Analytics on upload:** SDK version + language, `includeRemediation` on/off, share of violations
+  with a non-null `suggestedFixedSourceCode`.
+- **MCP:** per the comment on AC-3701, check whether the MCP response needs the same fields and test it too.
+- **issueId:** not in AC-3852/3853 (needs its own story per the epic comments). The `issueId` test only
+  records whether it appears.
 
 ## What is covered
 
@@ -54,7 +116,6 @@ Everything is in place except the environment values. Until they are filled in, 
   that ID and its success pages must not.
 - **Invalid API key** (`smoke.spec.ts`) and **error pages** (`error-pages.spec.ts`): the expected
   behaviour isn't in the README. Tighten the asserts from the Jira tickets.
-- **Jira AC-3701 / AC-3853**: add any scenarios from the tickets that are not covered above.
 
 ## Manual scenarios (from the SDK README)
 

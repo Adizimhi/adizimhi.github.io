@@ -5,13 +5,29 @@ import { test } from '@playwright/test';
 export type Severity = 'extreme' | 'high' | 'medium' | 'low';
 export type IssueCounts = Partial<Record<Severity, number>>;
 
+export interface SelectorData {
+  selector: string;
+  HTML: string;
+  suggestionLabel?: string;
+  suggestionType?: string;
+  /** AC-3853 */
+  issueResolution?: { sourceCode: string; suggestedFixedSourceCode: string | null; truncated: boolean };
+  /** AC-3701 - separate story, not expected locally */
+  issueId?: string | null;
+}
+
 export interface RuleViolation {
   description?: string;
   name?: string;
   severity?: Severity;
   selectors?: string[];
+  selectorData?: SelectorData[];
   WCAGLevel?: string;
   WCAGLink?: string;
+  /** AC-3852 */
+  issueDescription?: string;
+  /** AC-3852 */
+  howToFix?: { text: string; codeExamples: string[] };
 }
 
 /** Shape of sdk.generateReport(audits) for the current test, per the SDK README. */

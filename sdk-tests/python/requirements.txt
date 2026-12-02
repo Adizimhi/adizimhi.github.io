@@ -1,0 +1,5 @@
+# Install the SDK itself from the private registry (see README):
+#   pip install accessflow-sdk --index-url https://_json_key_base64:$REGISTRY_INSTALL_TOKEN@$PYTHON_REGISTRY_URL/simple/
+pytest>=8
+pytest-playwright>=0.5
+python-dotenv>=1.0

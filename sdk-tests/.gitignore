@@ -6,3 +6,8 @@ node_modules/
 test-results/
 playwright-report/
 accessflow-report*/
+reports-out/
+accessFlow-report-summary*.json
+__pycache__/
+.pytest_cache/
+.venv/
