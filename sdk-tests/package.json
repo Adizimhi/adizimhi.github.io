@@ -1,0 +1,24 @@
+{
+  "name": "accessflow-sdk-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "QA tests for the AccessFlow SDK, run against the adizimhi.github.io rule pages",
+  "scripts": {
+    "setup:npmrc": "bash scripts/setup-npmrc.sh",
+    "install:sdk": "npm install -D @acsbe/accessflow-sdk",
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke.spec.ts",
+    "test:rules": "playwright test tests/rules.spec.ts",
+    "test:errors": "playwright test tests/error-pages.spec.ts",
+    "test:selenium": "playwright test tests/selenium.spec.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^26.6.11",
+    "@types/selenium-webdriver": "^4.35.7",
+    "dotenv": "^16.4.5",
+    "selenium-webdriver": "^4.25.0",
+    "typescript": "^5.6.3"
+  }
+}

@@ -1,0 +1,8 @@
+# Secrets - never commit
+.env
+.npmrc
+
+node_modules/
+test-results/
+playwright-report/
+accessflow-report*/

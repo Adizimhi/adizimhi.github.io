@@ -1,0 +1,9 @@
+{
+  "issuesFoundThreshold": {
+    "extreme": 100000,
+    "high": 100000,
+    "medium": 100000,
+    "low": 100000
+  },
+  "localCheck": false
+}
