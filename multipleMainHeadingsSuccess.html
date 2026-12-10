@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Main Headings - Success Examples</title>
+</head>
+<body>
+    <!-- The ONLY level-1 heading on the page. Each example below is the fixed version of the matching failure. -->
+    <h1>Multiple Main Headings - Success Examples</h1>
+    <ul>
+        <!-- 1. Extra <h1> changed to <h2> -->
+        <li class="list-item" id="multipleMainHeadings-success-1">
+            <div class="itemContent">
+                <h2>Our Services</h2>
+                <p>Section title is now an h2.</p>
+            </div>
+        </li>
+
+        <!-- 2. <h1> inside <section> changed to <h2> -->
+        <li class="list-item" id="multipleMainHeadings-success-2">
+            <div class="itemContent">
+                <section>
+                    <h2>Latest News</h2>
+                    <p>Section heading uses an explicit h2.</p>
+                </section>
+            </div>
+        </li>
+
+        <!-- 3. <h1> inside <article> changed to <h2> -->
+        <li class="list-item" id="multipleMainHeadings-success-3">
+            <div class="itemContent">
+                <article>
+                    <h2>Product Card Title</h2>
+                    <p>Card titles are h2.</p>
+                </article>
+            </div>
+        </li>
+
+        <!-- 4. Logo is no longer a heading -->
+        <li class="list-item" id="multipleMainHeadings-success-4">
+            <div class="itemContent">
+                <header>
+                    <a href="#" class="logo">Acme Store</a>
+                </header>
+            </div>
+        </li>
+
+        <!-- 5. Footer <h1> changed to <h2> -->
+        <li class="list-item" id="multipleMainHeadings-success-5">
+            <div class="itemContent">
+                <footer>
+                    <h2>Contact Us</h2>
+                    <p>Footer heading is now an h2.</p>
+                </footer>
+            </div>
+        </li>
+
+        <!-- 6. <div role="heading" aria-level="1"> -> native <h2>, role and aria-level removed -->
+        <li class="list-item" id="multipleMainHeadings-success-6">
+            <div class="itemContent">
+                <h2>Featured Collection</h2>
+                <p>Native h2 replaces the ARIA level-1 heading.</p>
+            </div>
+        </li>
+
+        <!-- 7. <span role="heading" aria-level="1"> -> native <h2>, role and aria-level removed -->
+        <li class="list-item" id="multipleMainHeadings-success-7">
+            <div class="itemContent">
+                <h2 style="font-size:28px; font-weight:bold;">Summer Sale</h2>
+            </div>
+        </li>
+
+        <!-- 8. <h2 role="heading" aria-level="1"> -> plain <h2>; role and aria-level removed so it isn't still level 1 -->
+        <li class="list-item" id="multipleMainHeadings-success-8">
+            <div class="itemContent">
+                <h2>Customer Reviews</h2>
+                <p>The aria-level="1" override is gone; this is level 2.</p>
+            </div>
+        </li>
+
+        <!-- 9. <h1 role="heading" aria-level="1"> -> <h2>; role and aria-level removed -->
+        <li class="list-item" id="multipleMainHeadings-success-9">
+            <div class="itemContent">
+                <h2>Frequently Asked Questions</h2>
+                <p>Changed to h2 and redundant ARIA removed.</p>
+            </div>
+        </li>
+
+        <!-- 10. Visually hidden <h1> changed to <h2> -->
+        <li class="list-item" id="multipleMainHeadings-success-10">
+            <div class="itemContent">
+                <h2 style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;">Navigation Menu</h2>
+                <nav><a href="#">Home</a> | <a href="#">Shop</a></nav>
+            </div>
+        </li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Main Headings - Failure Examples</title>
+</head>
+<body>
+    <!-- The page's single, legitimate main heading. Every example below adds ANOTHER level-1 heading. -->
+    <h1>Multiple Main Headings - Failure Examples</h1>
+    <ul>
+        <!-- 1. A second plain <h1> used for a section title -->
+        <li class="list-item" id="multipleMainHeadings-failure-1">
+            <div class="itemContent">
+                <h1>Our Services</h1>
+                <p>A section title marked up as a second h1.</p>
+            </div>
+        </li>
+
+        <!-- 2. <h1> inside a <section> (no outline algorithm in browsers, still level 1) -->
+        <li class="list-item" id="multipleMainHeadings-failure-2">
+            <div class="itemContent">
+                <section>
+                    <h1>Latest News</h1>
+                    <p>Sectioning elements do not demote an h1 for screen readers.</p>
+                </section>
+            </div>
+        </li>
+
+        <!-- 3. <h1> inside an <article> card -->
+        <li class="list-item" id="multipleMainHeadings-failure-3">
+            <div class="itemContent">
+                <article>
+                    <h1>Product Card Title</h1>
+                    <p>Each card repeats an h1.</p>
+                </article>
+            </div>
+        </li>
+
+        <!-- 4. <h1> used for the logo / site name in the header -->
+        <li class="list-item" id="multipleMainHeadings-failure-4">
+            <div class="itemContent">
+                <header>
+                    <h1><a href="#">Acme Store</a></h1>
+                </header>
+            </div>
+        </li>
+
+        <!-- 5. <h1> inside the footer -->
+        <li class="list-item" id="multipleMainHeadings-failure-5">
+            <div class="itemContent">
+                <footer>
+                    <h1>Contact Us</h1>
+                    <p>Footer heading marked up as h1.</p>
+                </footer>
+            </div>
+        </li>
+
+        <!-- 6. <div role="heading" aria-level="1"> - ARIA heading at level 1 -->
+        <li class="list-item" id="multipleMainHeadings-failure-6">
+            <div class="itemContent">
+                <div role="heading" aria-level="1">Featured Collection</div>
+                <p>An ARIA heading exposed as level 1.</p>
+            </div>
+        </li>
+
+        <!-- 7. <span role="heading" aria-level="1"> styled as a big title -->
+        <li class="list-item" id="multipleMainHeadings-failure-7">
+            <div class="itemContent">
+                <span role="heading" aria-level="1" style="display:block; font-size:28px; font-weight:bold;">Summer Sale</span>
+            </div>
+        </li>
+
+        <!-- 8. <h2> overridden to level 1 with role="heading" aria-level="1" -->
+        <li class="list-item" id="multipleMainHeadings-failure-8">
+            <div class="itemContent">
+                <h2 role="heading" aria-level="1">Customer Reviews</h2>
+                <p>Visually an h2, but aria-level makes it level 1.</p>
+            </div>
+        </li>
+
+        <!-- 9. <h1 role="heading" aria-level="1"> - redundant ARIA on an extra h1 -->
+        <li class="list-item" id="multipleMainHeadings-failure-9">
+            <div class="itemContent">
+                <h1 role="heading" aria-level="1">Frequently Asked Questions</h1>
+                <p>Extra h1 with redundant role and aria-level.</p>
+            </div>
+        </li>
+
+        <!-- 10. <h1> visually hidden (still read by screen readers) -->
+        <li class="list-item" id="multipleMainHeadings-failure-10">
+            <div class="itemContent">
+                <h1 style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;">Navigation Menu</h1>
+                <nav><a href="#">Home</a> | <a href="#">Shop</a></nav>
+            </div>
+        </li>
+    </ul>
+</body>
+</html>
