@@ -2,7 +2,8 @@
 // Plain JS so both the Playwright tests and the CLI scripts (summary report, Python output) can use it.
 // Returns a list of problems; empty list = valid.
 
-const LEGACY_RULE_KEYS = ['description', 'name', 'severity', 'selectors', 'selectorData', 'WCAGLevel', 'WCAGLink'];
+// WCAGLevel is not listed: the SDK report omits it for rules whose level is "none" (summarizer).
+const LEGACY_RULE_KEYS = ['description', 'name', 'severity', 'selectors', 'selectorData', 'WCAGLink'];
 const LEGACY_ITEM_KEYS = ['selector', 'HTML', 'suggestionLabel', 'suggestionType'];
 const SEVERITIES = ['extreme', 'high', 'medium', 'low'];
 
@@ -53,7 +54,8 @@ function validateReport(report, opts = {}) {
         const { text, codeExamples } = rule.howToFix;
         if (!isStr(text) || !text.trim()) p(at, 'howToFix.text missing or empty');
         else {
-          if (/<\/?(p|br|ul|li|code|pre|strong|em|span|div)\b[^>]*>/i.test(text)) p(at, 'howToFix.text still contains HTML tags');
+          // Formatting markup only: guidance names tags as words ("replace <nav> with a <div>"), decoded from &lt;...&gt;.
+          if (/<\/?(p|br|ul|ol|li|code|pre|strong|b|em|i|a)\b[^>]*>/i.test(text)) p(at, 'howToFix.text still contains HTML tags');
           if (/&(lt|gt|amp|quot|#\d+);/.test(text)) p(at, 'howToFix.text has undecoded HTML entities');
         }
         if (!Array.isArray(codeExamples)) p(at, 'howToFix.codeExamples is not an array (must be [] when none)');
@@ -81,8 +83,10 @@ function validateReport(report, opts = {}) {
       if (typeof r.truncated !== 'boolean') p(iat, 'issueResolution.truncated missing or not boolean');
       if (isStr(r.sourceCode) && r.truncated === false && isStr(item.HTML) && r.sourceCode !== item.HTML) p(iat, 'sourceCode differs from HTML although not truncated');
       if (truncateAt && isStr(r.sourceCode)) {
-        if (r.truncated && isStr(item.HTML) && item.HTML.length <= truncateAt) p(iat, `truncated=true but HTML is only ${item.HTML.length} chars (N=${truncateAt})`);
-        if (!r.truncated && isStr(item.HTML) && item.HTML.length > truncateAt) p(iat, `HTML is ${item.HTML.length} chars (> N=${truncateAt}) but truncated=false`);
+        // The auditor cuts element HTML at N, so a cut element arrives with exactly N chars: truncated <=> length >= N.
+        if (r.sourceCode.length > truncateAt) p(iat, `sourceCode is ${r.sourceCode.length} chars (> N=${truncateAt})`);
+        if (r.truncated && r.sourceCode.length < truncateAt) p(iat, `truncated=true but sourceCode is only ${r.sourceCode.length} chars (N=${truncateAt})`);
+        if (!r.truncated && r.sourceCode.length >= truncateAt) p(iat, `sourceCode is ${r.sourceCode.length} chars (>= N=${truncateAt}) but truncated=false`);
       }
       if (isStr(r.suggestedFixedSourceCode) && r.suggestedFixedSourceCode === r.sourceCode) p(iat, 'suggestedFixedSourceCode is identical to sourceCode (fix not applied)');
     });

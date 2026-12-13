@@ -95,7 +95,9 @@ test.describe(`Remediation fields (includeRemediation ${REMEDIATION ? 'on' : 'of
   test('epic example: SVG without text alternative gets an aria-label fix', async ({ page }) => {
     test.skip(!REMEDIATION, 'only meaningful with includeRemediation on');
     const report = await auditPage(page, '/sdk-tests/fixtures/fix-types.html', 'fix-types');
-    const svg = allItems(report).find(({ item }) => /^<svg viewBox="0 0 1024 1024"/.test(item.HTML || ''));
+    // The same SVG is also reported under decorativeContent (fix: role="presentation"); the epic example is the SVG rule.
+    const svg = allItems(report).find(({ id, item }) => id === 'svgContent' && /^<svg viewBox="0 0 1024 1024"/.test(item.HTML || ''));
+    test.info().annotations.push({ type: 'svg item', description: JSON.stringify(svg?.item ?? null) });
     expect(svg, 'the empty <svg viewBox="0 0 1024 1024"> should be reported').toBeTruthy();
     const fixed = svg!.item.issueResolution.suggestedFixedSourceCode;
     expect(fixed, 'expected a suggested fix like <svg viewBox="0 0 1024 1024" aria-label="..."></svg>').toMatch(/^<svg\b[^>]*\baria-label=/);
@@ -108,8 +110,12 @@ test.describe(`Remediation fields (includeRemediation ${REMEDIATION ? 'on' : 'of
     const items = allItems(report);
     const truncated = items.filter(({ item }) => item.issueResolution?.truncated === true);
     expect(truncated.length, 'the 80 KB SVG / long div / long img src should be truncated').toBeGreaterThan(0);
+    // The auditor already cuts element HTML at N characters (1000 in this build), so sourceCode equals the
+    // cut HTML: truncated means "this is not the whole element", and no fix is built from a partial tag.
+    const limit = TRUNCATE_AT || 1000;
     for (const { item } of truncated) {
-      expect(item.issueResolution.sourceCode.length).toBeLessThan((item.HTML || '').length || Infinity);
+      expect(item.issueResolution.sourceCode).toBe(item.HTML);
+      expect(item.issueResolution.sourceCode.length).toBeLessThanOrEqual(limit);
     }
     const lengths = truncated.map(({ item }) => item.issueResolution.sourceCode.length);
     test.info().annotations.push({ type: 'truncated sourceCode lengths', description: lengths.join(', ') });

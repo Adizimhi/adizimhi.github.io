@@ -30,8 +30,10 @@ Everything is in place except the environment values. Until they are filled in, 
    pip install accessflow-sdk --index-url "https://_json_key_base64:${REGISTRY_INSTALL_TOKEN}@${PYTHON_REGISTRY_URL}/simple/"
    playwright install chromium
    ```
-4. Run:
+4. Run (`NODE_USE_ENV_PROXY=1` is only needed behind an HTTPS proxy, e.g. a cloud sandbox: Node's
+   `fetch`, which the SDK uses for the API key check, ignores `HTTPS_PROXY` otherwise):
    ```bash
+   export LOCAL_SITE=1     # serve this branch from disk: the fixtures are not on GitHub Pages yet
    npm test                # everything
    npm run test:smoke      # SDK basics + API key
    npm run test:rules      # one test per rule page on the site
@@ -78,8 +80,12 @@ Every report is saved in `reports-out/<language>/` (git-ignored).
 | New fields also in the final uploaded report | `check:summary` (also runs in the CI workflow) |
 | Same field names and shape in JS/TS, Python, Java | `compare:languages` (Node + Python; Java see below) |
 
-Set `TRUNCATE_AT` in `.env` once the devs pick N; the validator then also checks that `truncated` is
-true exactly when `HTML` is longer than N.
+`TRUNCATE_AT` is 1000 in SDK 1.4.0-dev: the auditor already cuts element HTML at 1000 characters, so
+`sourceCode` equals the cut `HTML` and the validator checks that `truncated` is true exactly when it
+reached 1000 characters.
+
+The final summary report is written by the SDK's global teardown (wired in `playwright.config.ts`)
+only when CI is detected, and then it is also uploaded.
 
 ### Manual checks (not automatable here)
 

@@ -10,7 +10,7 @@ requireSdkEnv();
 
 test('Selenium: audit + generateReport', async () => {
   const { AccessFlowSDK, SeleniumDriver } = loadSdk();
-  const baseUrl = process.env.BASE_URL || 'https://adizimhi.github.io';
+  const baseUrl = process.env.LOCAL_SITE === '1' ? `http://localhost:${process.env.LOCAL_PORT || 8089}` : process.env.BASE_URL || 'https://adizimhi.github.io';
 
   const options = new chrome.Options();
   options.addArguments('--headless=new', '--no-sandbox');
