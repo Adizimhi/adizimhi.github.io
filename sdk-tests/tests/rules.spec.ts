@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 import { test, expect } from '@playwright/test';
 import { loadSdk, requireSdkEnv, rulePages, TestReport, totalIssues } from './helpers';
 import { baseRuleName, RULE_IDS } from './ruleIds';
@@ -16,6 +18,11 @@ for (const { rule, type, file } of rulePages()) {
     await page.goto(`/${file}`);
     const audits = await sdk.audit();
     const report: TestReport = await sdk.generateReport(audits);
+
+    // Keep every page's report for scripts/export-csv.js (git-ignored).
+    const outDir = path.join(__dirname, '..', 'reports-out', 'pages');
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.join(outDir, `${file.replace(/[\\/]/g, '__')}.json`), JSON.stringify({ url: page.url(), report }, null, 2));
 
     const found = Object.keys(report.ruleViolations ?? {});
     testInfo.annotations.push(
