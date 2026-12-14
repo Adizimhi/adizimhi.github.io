@@ -12,6 +12,7 @@ npm test                # tests/manual-audit.test.js; known gaps are marked TODO
 node client.js          # list the tools and their schemas
 node client.js getMostUrgentIssues '{"auditSource":"MANUAL"}'
 node client.js getIssueRemediation '{"auditSource":"MANUAL","issueDisplayName":"<displayName>"}'
+node dump-manual.js     # QA workaround: fetch every manual finding to results/manual-findings.json
 ```
 
 Behind an HTTPS proxy the client sets `NODE_USE_ENV_PROXY=1` for the server. The tests need a manual
