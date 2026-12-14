@@ -1,0 +1,16 @@
+{
+  "name": "accessflow-mcp-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "QA tests for the accessFlow MCP server (AC-3946 manual audit findings)",
+  "type": "module",
+  "scripts": {
+    "call": "node client.js",
+    "test": "node --test --test-reporter=spec tests/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "accessflow-mcp-server": "2.4.0-AC-3946-manual-audit-mcp.2",
+    "dotenv": "^16.4.5"
+  }
+}
